@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lana Store • ขั้นตอนการสั่งซื้อ</title>
+<style>
+:root{--pink:#ff4fa4;--purple:#8d4ed1;--ink:#743456;--glass:rgba(255,255,255,.76)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffe1f1,#f1dcff,#e1f8ff);transition:background .7s;overflow-x:hidden}
+body[data-season="christmas"]{--pink:#e99ab8;--purple:#a9a4d9;--ink:#80677f;background:linear-gradient(135deg,#e8f7ff 0%,#fcecf4 48%,#eaf8f1 100%)}
+body[data-season="valentine"]{--pink:#ed9cbd;--purple:#c1a7df;--ink:#896b85;background:linear-gradient(135deg,#fff0f6 0%,#f1eaff 52%,#eaf7ff 100%)}
+body[data-season="newyear"]{--pink:#91b8d9;--purple:#aaa2dc;--ink:#687b96;background:linear-gradient(135deg,#e8f7ff 0%,#efedff 50%,#e9faf4 100%)}
+body[data-season="songkran"]{--pink:#8fcbd5;--purple:#a2b8e5;--ink:#648b98;background:linear-gradient(135deg,#e8faff 0%,#edf2ff 52%,#e9fbf5 100%)}
+body[data-season="halloween"]{--pink:#e9ad9b;--purple:#b2a3d8;--ink:#806f87;background:linear-gradient(135deg,#fff2e9 0%,#f0ebff 52%,#fff0f5 100%)}
+body[data-season="loykrathong"]{--pink:#8fc9bd;--purple:#a7b7df;--ink:#648783;background:linear-gradient(135deg,#e8fbf5 0%,#eaf4ff 52%,#f5edff 100%)}
+body[data-season="chinesenewyear"]{--pink:#e7a0aa;--purple:#d3adc0;--ink:#896d7c;background:linear-gradient(135deg,#fff0f2 0%,#fcecf1 52%,#fff7ed 100%)}
+body[data-season="mothersday"]{--pink:#e9a5c4;--purple:#c2addf;--ink:#896f89;background:linear-gradient(135deg,#fff1f7 0%,#f2edff 52%,#eaf7ff 100%)}
+body[data-season="fathersday"]{--pink:#91b8d9;--purple:#a5c8c0;--ink:#687f91;background:linear-gradient(135deg,#eaf7ff 0%,#eaf9f5 52%,#f0efff 100%)}
+body[data-season="normal"]{--pink:#e99fbe;--purple:#b6a6df;--ink:#806b87;background:linear-gradient(135deg,#eaf7ff 0%,#f9edf6 48%,#eeeaff 100%)}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 50px;position:relative;z-index:1}
+header{text-align:center;padding:12px 8px 24px}
+.logo{font-size:clamp(34px,8vw,62px);font-weight:1000;color:var(--pink);text-shadow:0 3px #fff,0 7px 20px #ca80c5}
+h1{font-size:clamp(20px,4.5vw,30px);margin:8px;color:var(--ink)}
+ .festivalBox{position:relative;margin:4px auto 26px;padding:24px 22px 20px;max-width:950px;background:rgba(255,255,255,.72);border:2px solid rgba(255,255,255,.95);border-radius:38px;box-shadow:0 12px 35px #9bb7d433,inset 0 1px 12px #fff;backdrop-filter:blur(13px);overflow:hidden}
+.festivalTop{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(20px,4.5vw,31px);color:var(--ink);margin-bottom:20px}
+.seasonMascot{font-size:clamp(28px,6vw,46px);animation:bob 2.4s ease-in-out infinite}.seasonMascot.right{animation-delay:-1.2s}
+.festivalControls{display:grid;grid-template-columns:minmax(0,2fr) minmax(145px,1fr);gap:12px;align-items:stretch}
+.festivalControls select,.festivalControls button{font:inherit;font-size:clamp(14px,3vw,22px);font-weight:750;color:var(--ink);background:#fff9fc;border:2px solid #f2c9dc;border-radius:27px;padding:15px 18px;min-height:68px;box-shadow:0 5px 15px #b87a9c18}
+.festivalControls select{width:100%;cursor:pointer}.festivalControls button{background:#f8dce8;border-color:#f8dce8;cursor:pointer}
+.festivalStatus{text-align:center;font-size:clamp(13px,3vw,19px);margin:18px 0 0;color:var(--ink);opacity:.8}
+@media(max-width:520px){.festivalBox{padding:18px 12px;border-radius:27px}.festivalControls{grid-template-columns:1fr}.festivalControls select,.festivalControls button{min-height:54px;padding:12px;border-radius:20px}.festivalTop{margin-bottom:14px}}
+.float{position:fixed;top:-55px;left:0;z-index:0;display:block;pointer-events:none;will-change:transform;animation:festivalFall linear infinite;filter:saturate(.68) brightness(1.08) drop-shadow(0 1px 3px #b9b4d522);text-shadow:0 1px 3px #ffffffaa;user-select:none}
+@keyframes festivalFall{0%{transform:translate3d(0,0,0) rotate(-15deg)}25%{transform:translate3d(20px,25vh,0) rotate(35deg)}50%{transform:translate3d(-15px,50vh,0) rotate(110deg)}75%{transform:translate3d(18px,75vh,0) rotate(220deg)}100%{transform:translate3d(-10px,calc(100vh + 100px),0) rotate(360deg)}}
+body.effects-off .float{display:none!important}
+.mascot{display:inline-block;font-size:36px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{cursor:pointer;position:relative;background:rgba(255,255,255,.52);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.78);border-radius:21px;padding:10px;box-shadow:0 7px 20px #a86ca522,inset 0 1px 7px #ffffffaa;transition:.2s;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px #a86ca555}
+.card img{display:block;width:100%;height:185px;object-fit:contain;background:#fff;border-radius:14px}
+.card h2{font-size:16px;line-height:1.4;margin:11px 3px;color:var(--ink)}
+.btn{display:block;text-align:center;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;padding:10px;border-radius:99px;font-weight:800}
+.card .deco{position:absolute;right:12px;top:4px;font-size:26px;animation:bob 2s infinite}
+.panel{margin-top:24px;background:var(--glass);border:2px solid #fff;border-radius:25px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 12px 30px #a86ca533}
+.panelTitle{text-align:center;color:var(--pink);font-size:23px;font-weight:900;white-space:pre-line}
+.panelTitle{position:relative;isolation:isolate}
+.panelTitle:before,.panelTitle:after{content:"✧";position:absolute;top:50%;color:var(--purple);font-size:16px;opacity:.48;pointer-events:none;animation:edgeTwinkle 3.2s ease-in-out infinite}
+.panelTitle:before{left:5%;transform:translateY(-50%) rotate(-12deg)}
+.panelTitle:after{right:5%;transform:translateY(-50%) rotate(12deg);animation-delay:-1.6s}
+.festivalTop{position:relative}
+.festivalTop:before,.festivalTop:after{content:"✿";position:absolute;top:50%;font-size:13px;color:var(--pink);opacity:.42;pointer-events:none;animation:edgeBob 4s ease-in-out infinite}
+.festivalTop:before{left:3%;transform:translateY(-50%)}
+.festivalTop:after{right:3%;transform:translateY(-50%);animation-delay:-2s}
+.card h2{position:relative}
+.card h2:after{content:"✦";display:inline-block;margin-left:5px;color:var(--purple);font-size:11px;opacity:.38;animation:edgeTwinkle 3.8s ease-in-out infinite}
+@keyframes edgeTwinkle{0%,100%{opacity:.22}50%{opacity:.72}}
+@keyframes edgeBob{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -5px;rotate:8deg}}
+@media(prefers-reduced-motion:reduce){.panelTitle:before,.panelTitle:after,.festivalTop:before,.festivalTop:after,.card h2:after{animation:none}}
+
+.panel p{line-height:1.75;margin:8px 0}
+.sep{text-align:center;color:var(--purple);letter-spacing:3px}
+footer{text-align:center;margin:22px 0;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:#32152dbb;z-index:20;padding:10px;align-items:center;justify-content:center}
+.modal.open{display:flex}.dialog{width:min(920px,100%);max-height:98vh;overflow:auto;background:#fff0fa;border:3px solid white;border-radius:24px;padding:13px;box-shadow:0 20px 70px #160a1a99}
+.dialog h2{margin:5px 48px 12px 5px;color:var(--ink)}.dialog img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:white;border-radius:14px;image-rendering:auto;cursor:zoom-in}
+.close{position:sticky;float:right;top:0;z-index:4;border:0;background:var(--pink);color:white;font-size:23px;border-radius:50%;width:42px;height:42px;cursor:pointer}
+.dialog .textGuide{background:#ffffffb8;border:1px solid white;border-radius:18px;padding:16px;margin-top:14px;line-height:1.8;white-space:pre-wrap}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:8px;border-radius:18px}.card img{height:130px}.card h2{font-size:14px;min-height:45px}.btn{font-size:12px;padding:9px}.panel{padding:14px}.logo{font-size:37px}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}}
+
+/* Lana Store V8: header-only Mali + gentle sparkle accents */
+header,header .brandTitle,header .logo,header h1{font-family:'Mali',system-ui,Tahoma,sans-serif!important}
+header .brandTitle{position:relative;display:inline-block;isolation:isolate}
+header .logo{font-family:'Mali',system-ui,Tahoma,sans-serif!important;font-weight:600;letter-spacing:.2px}
+header h1{font-family:'Mali',system-ui,Tahoma,sans-serif!important;font-weight:600}
+header .brandTitle:before,header .brandTitle:after{
+  content:"✧";position:absolute;z-index:2;pointer-events:none;
+  color:#f4b8d2;text-shadow:0 1px 5px #fff,0 0 9px #f7d8e8;
+  font-size:clamp(15px,3vw,22px);animation:headerSparkle 2.8s ease-in-out infinite
+}
+header .brandTitle:before{left:13%;top:3%;transform:rotate(-14deg)}
+header .brandTitle:after{right:12%;bottom:5%;animation-delay:-1.4s;transform:rotate(16deg)}
+@keyframes headerSparkle{0%,100%{opacity:.28;scale:.85;translate:0 0}50%{opacity:.9;scale:1.12;translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){header .brandTitle:before,header .brandTitle:after{animation:none}}
+
+
+header .logo,header h1{font-synthesis:none;text-rendering:optimizeLegibility}
+
+
+/* Compact festival selector + Mali typography */
+.festivalBox{
+  width:86%;
+  max-width:760px;
+  padding:14px 16px 12px;
+  margin:4px auto 20px;
+  border-radius:30px;
+  font-family:'Mali',system-ui,Tahoma,sans-serif!important;
+}
+.festivalBox,.festivalBox *{
+  font-family:'Mali',system-ui,Tahoma,sans-serif!important;
+}
+.festivalTop{
+  gap:8px;
+  font-size:clamp(16px,3.5vw,24px);
+  margin-bottom:12px;
+  font-weight:600;
+}
+.seasonMascot{font-size:clamp(22px,4vw,34px)}
+.festivalControls{gap:9px}
+.festivalControls select,.festivalControls button{
+  font-family:'Mali',system-ui,Tahoma,sans-serif!important;
+  font-size:clamp(13px,2.8vw,18px);
+  padding:10px 13px;
+  min-height:50px;
+  border-radius:20px;
+}
+.festivalStatus{
+  font-family:'Mali',system-ui,Tahoma,sans-serif!important;
+  font-size:clamp(11px,2.5vw,15px);
+  margin:10px 0 0;
+  line-height:1.55;
+}
+@media(max-width:520px){
+  .festivalBox{width:88%;padding:12px 10px 10px;border-radius:24px;margin:3px auto 16px}
+  .festivalTop{font-size:17px;gap:6px;margin-bottom:10px}
+  .seasonMascot{font-size:25px}
+  .festivalControls{grid-template-columns:1fr;gap:8px}
+  .festivalControls select,.festivalControls button{min-height:46px;padding:9px 11px;border-radius:17px;font-size:14px}
+  .festivalStatus{font-size:12px;margin-top:9px}
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body data-season="normal">
+<div class="wrap">
+<header><div class="brandTitle"><span class="mascot" id="m1">🐰</span> <span class="logo">Lana Store</span> <span class="mascot" id="m2">🎀</span></div>
+<h1>ขั้นตอนการสั่งซื้อ</h1>
+</header>
+<section class="festivalBox">
+<div class="festivalTop"><span class="seasonMascot left" id="seasonLeft">🐧🎀</span><strong>🎀 เลือกธีมเทศกาล</strong><span class="seasonMascot right" id="seasonRight">🐻‍❄️</span></div>
+<div class="festivalControls">
+<select id="themeSelect" aria-label="เลือกธีมเทศกาล">
+<option value="auto">✨ เปลี่ยนอัตโนมัติตามเทศกาล</option><option value="normal">🌷 ธีมปกติ พาสเทล</option>
+<option value="christmas">🎄 คริสต์มาส</option><option value="newyear">✨ ปีใหม่</option>
+<option value="valentine">💗 วาเลนไทน์</option><option value="chinesenewyear">🧧 ตรุษจีน</option><option value="songkran">💦 สงกรานต์</option><option value="mothersday">🌷 วันแม่</option><option value="halloween">🎃 ฮาโลวีน</option><option value="loykrathong">🪷 ลอยกระทง / ยี่เป็ง</option><option value="fathersday">💙 วันพ่อ</option></select>
+<button id="effectToggle" type="button">✨ ปิดเอฟเฟกต์</button></div>
+<div class="festivalStatus" id="seasonLabel">เปิดเว็บแล้วเลือกธีมตามวันที่ในปฏิทินไทยให้อัตโนมัติ ♡</div>
+</section>
+<section class="grid" id="cards"></section>
+<section class="panel">
+<div class="panelTitle">🩷 ขั้นตอนการสั่งซื้อ 🩷</div>
+<p>📜 รบกวนอ่านก่อนสั่งซื้อนะงับ</p>
+<p><b>① เลือกสินค้า 🎀</b><br>Sticker • Theme • Emoji • Melody</p>
+<p>📸 แคปรูปสินค้า<br>พร้อมแจ้ง ID Line หรือ QR Code ผู้รับให้แม่ค้าด้วยจ้า</p>
+<p>🥞 สติกเกอร์ชื่อเล่น<br>ต้องแคปรูปชื่อที่ต้องการมาให้แม่ค้าด้วยจ้า<br>(แม่ค้าไม่ได้รับออกแบบชื่อจ้า)</p>
+<div class="sep">────────────</div>
+<p>🧸 ซื้อให้เพื่อน<br>แจ้ง ID หรือ QR Code ของเพื่อนให้แม่ค้าได้เลยจ้า</p>
+<p>🩷 ซื้อหลายคน<br>ส่งแยกเป็นรายคนให้แม่ค้าน๊า</p>
+<p>☁️ Line AO มองไม่เห็นรายชื่อคอนแทคจ้า</p>
+<div class="sep">────────────</div>
+<p><b>② สรุปยอด 💌</b><br><b>③ ส่งสลิป 💳</b><br><b>④ รอรับของขวัญ 🎁</b></p>
+<p>กดรับของขวัญแล้ว<br>ดาวน์โหลดใช้งานได้เลยจ้า ♡</p>
+<div class="panelTitle">🩷 ขอบคุณที่อุดหนุนนะงับ 🩷</div>
+<a class="btn" href="https://line.me/R/ti/p/@fvd2237h" target="_blank" rel="noopener" style="display:block;margin:16px auto;max-width:320px">💬 ติดต่อสอบถาม กดเข้า LINE ร้าน</a>
+<p style="text-align:center">LINE ID: @fvd2237h</p>
+</section>
+<footer><span class="mascot" id="m3">🧸</span><br>ตัวการ์ตูนและของตกแต่งเปลี่ยนตามเทศกาลโดยอัตโนมั️</footer>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle"></h2><img id="modalImg" alt="รูปคู่มือต้นฉบับ" onclick="window.open(this.src,'_blank')"><a class="btn" id="originalLink" target="_blank" rel="noopener" style="display:block;margin:12px 0">🔍 เปิดรูปต้นฉบับขนาดใหญ่</a></div></div>
+<script>
+const items=[
+["สติกเกอร์ชื่อเล่นตัวเอง","https://s.imgz.io/2026/12/08/1000021209329c6adf89b79041.png","คู่มือสติกเกอร์ชื่อเล่น"],
+["สติกเกอร์แบบที่ลูกค้าต้องการ เช่น บ้านแชร์ / แม่ค้า","https://s.imgz.io/2026/12/08/100002123442fdafad694f487b.png","คู่มือสติกเกอร์ลายที่ต้องการ"],
+["อิโมจิ","https://s.imgz.io/2026/12/08/10000212295f7fa68fcbf80840.png","คู่มืออิโมจิ"],
+["ธีม","https://s.imgz.io/2026/12/08/100002119765267a936b03f10b.png","คู่มือธีม"],
+["LINE Melody","https://s.imgz.io/2026/12/08/1000021195f6ae920b5c2b23b1.png","คู่มือไลน์เมโลดี้"],
+["วิธีสั่งออเดอร์","https://s.imgz.io/2026/12/08/1000021221275f21dddcb32aff.png","คู่มือส่งออเดอร์"],
+["LINE ไม่เด้ง","https://s.imgz.io/2026/12/08/100002123290bda5d753165d2a.png","วิธีแก้ปัญหา LINE ไม่เด้ง"]];
+const deco=["🎀","🌷","💗","🎵","💌","🎁","☁️"];
+items.forEach((it,i)=>{let c=document.createElement('article');c.className='card';c.onclick=()=>openModal(i);c.innerHTML=`<span class="deco">${deco[i]}</span><img src="${it[1]}" alt="${it[0]}" loading="lazy"><h2>${i+1}. ${it[0]}<br><small>ใช้คู่มือ ${it[2]}</small></h2><span class="btn">คลิกดูรูป</span>`;document.getElementById('cards').appendChild(c)});
+const guide=`📜 รบกวนอ่านก่อนสั่งซื้อนะงับ
+
+① เลือกสินค้า 🎀
+Sticker • Theme • Emoji • Melody
+
+📸 แคปรูปสินค้า
+พร้อมแจ้ง ID Line หรือ QR Code ผู้รับให้แม่ค้าด้วยจ้า
+
+🥞 สติกเกอร์ชื่อเล่น
+ต้องแคปรูปชื่อที่ต้องการมาให้แม่ค้าด้วยจ้า
+(แม่ค้าไม่ได้รับออกแบบชื่อจ้า)
+
+────────────
+
+🧸 ซื้อให้เพื่อน
+แจ้ง ID หรือ QR Code ของเพื่อนให้แม่ค้าได้เลยจ้า
+
+🩷 ซื้อหลายคน
+ส่งแยกเป็นรายคนให้แม่ค้าน๊า
+
+☁️ Line AO มองไม่เห็นรายชื่อคอนแทคจ้า
+
+────────────
+
+② สรุปยอด 💌
+③ ส่งสลิป 💳
+④ รอรับของขวัญ 🎁
+
+กดรับของขวัญแล้ว
+ดาวน์โหลดใช้งานได้เลยจ้า ♡
+
+🩷 ขอบคุณที่อุดหนุนนะงับ 🩷`;
+function openModal(i){document.getElementById('modalTitle').textContent=items[i][0];document.getElementById('modalImg').src=items[i][1];document.getElementById('originalLink').href=items[i][1];document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+const seasonData={
+normal:{em:['🐰','🎀','🧸'],label:'🌷 ธีมปกติ • โบว์ หัวใจ ดอกไม้',float:['🌷','💗','✨','🎀','🫧']},
+christmas:{em:['🎅🏻','🐰','🎁'],label:'🎄 คริสต์มาส • หิมะ ของขวัญ ต้นคริสต์มาส',float:['❄️','🎄','🎁','⭐','🦌']},
+newyear:{em:['🩵','🎆','🧸'],label:'🩵 ปีใหม่ • พลุ ดาว และประกายสีฟ้ามิ้นต์',float:['🩵','🎆','🫧','⭐','🌟']},
+valentine:{em:['💗','🐻','💝'],label:'💘 วาเลนไทน์ • หัวใจ กุหลาบ โบว์',float:['💘','💝','🌹','💕','💌']},
+chinesenewyear:{em:['🧧','🐰','🏮'],label:'🧧 ตรุษจีน • โคมแดง ซองอั่งเปา ดอกเหมย',float:['🧧','🏮','🌸','✨','💮']},
+songkran:{em:['🐘','🌸','💦'],label:'💦 สงกรานต์ • น้ำ ดอกไม้ สดใส',float:['💦','🌼','🫧','🌺','☀️']},
+mothersday:{em:['🌷','🐻','💗'],label:'🌷 วันแม่ • ดอกมะลิ โบว์ และหัวใจ',float:['🌷','🤍','💗','🌼','✨']},
+halloween:{em:['👻','🐈‍⬛','🎃'],label:'🎃 ฮาโลวีน • ผี ฟักทอง ค้างคาว',float:['🎃','🦇','🕸️','👻','🧡']},
+loykrathong:{em:['🪷','🐰','🪔'],label:'🪷 ลอยกระทง / ยี่เป็ง • กระทง ดอกบัว แสงเทียน',float:['🪷','🪔','🌕','✨','🌸']},
+fathersday:{em:['💙','🐻','🌟'],label:'💙 วันพ่อ • ฟ้าอ่อน ดาว และหัวใจ',float:['💙','🌟','🩵','🎀','✨']}
+};
+
+// Dates for lunar festivals vary by year. These are published/forecast dates;
+// if a year is not listed, the site safely falls back to the normal theme.
+const loyKrathongDates={
+2025:'2025-11-05',2026:'2026-11-24',2027:'2027-11-13',
+2028:'2028-11-01',2029:'2029-11-20',2030:'2030-11-10',
+2031:'2031-10-30',2032:'2032-11-17',2033:'2033-11-06',
+2034:'2034-11-25',2035:'2035-11-15'
+};
+const chineseNewYearDates={
+2025:'2025-01-29',2026:'2026-02-17',2027:'2027-02-06',
+2028:'2028-01-26',2029:'2029-02-13',2030:'2030-02-03',
+2031:'2031-01-23',2032:'2032-02-11',2033:'2033-01-31',
+2034:'2034-02-19',2035:'2035-02-08'
+};
+function isBetween(date,start,end){return date>=start&&date<=end}
+function calendarSeason(){
+ const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+ const iso=now.getFullYear()+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+ const lunar=loyKrathongDates[y];
+ const cny=chineseNewYearDates[y];
+ // Short seasonal windows only. Outside these dates, use the normal pastel theme.
+ if(isBetween(iso,`${y}-12-20`,`${y}-12-27`))return'christmas';
+ if(isBetween(iso,`${y}-12-28`,`${y+1}-01-05`))return'newyear';
+ if(isBetween(iso,`${y}-02-07`,`${y}-02-15`))return'valentine';
+ if(cny&&Math.abs((new Date(iso+'T12:00:00')-new Date(cny+'T12:00:00'))/86400000)<=2)return'chinesenewyear';
+ if(isBetween(iso,`${y}-04-12`,`${y}-04-16`))return'songkran';
+ if(isBetween(iso,`${y}-08-10`,`${y}-08-12`))return'mothersday';
+ if(isBetween(iso,`${y}-10-29`,`${y}-10-31`))return'halloween';
+ if(lunar&&Math.abs((new Date(iso+'T12:00:00')-new Date(lunar+'T12:00:00'))/86400000)<=1)return'loykrathong';
+ if(isBetween(iso,`${y}-12-04`,`${y}-12-05`))return'fathersday';
+ return'normal';
+}
+function applyTheme(){
+let chosen=document.getElementById('themeSelect').value,season=chosen==='auto'?calendarSeason():chosen,data=seasonData[season]||seasonData.normal;
+document.body.dataset.season=season;document.getElementById('seasonLabel').textContent=(chosen==='auto'?'เปลี่ยนอัตโนมัติแล้ว · ':'เลือกธีมเอง · ')+data.label+' · '+new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('seasonLeft').textContent=data.em[0]+'🎀';document.getElementById('seasonRight').textContent=data.em[1];
+['m1','m2','m3'].forEach((id,i)=>document.getElementById(id).textContent=data.em[i]);
+document.querySelectorAll('.float').forEach(e=>e.remove());
+for(let i=0;i<34;i++){let d=document.createElement('div');d.className='float';d.textContent=data.float[i%data.float.length];d.style.left=Math.random()*96+'%';d.style.fontSize=(14+Math.random()*10)+'px';d.style.animationDelay=(-Math.random()*15)+'s';d.style.animationDuration=(11+Math.random()*7)+'s';d.style.opacity=(.22+Math.random()*.13).toFixed(2);document.body.appendChild(d)}
+}
+document.getElementById('themeSelect').addEventListener('change',applyTheme);
+document.getElementById('effectToggle').addEventListener('click',function(){document.body.classList.toggle('effects-off');this.textContent=document.body.classList.contains('effects-off')?'✨ เปิดเอฟเฟกต์':'✨ ปิดเอฟเฟกต์'});
+applyTheme();
+</script></body></html>
